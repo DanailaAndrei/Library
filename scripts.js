@@ -1,9 +1,9 @@
 const myLibrary = [];
 
 function Book(title, author, pages, read) {
-  // the constructor...
   if(!new.target)
     return "use the keyword 'new'";
+  this.uuid = crypto.randomUUID();
   this.title = title;
   this.author = author;
   this.pages = pages;
@@ -16,10 +16,20 @@ function Book(title, author, pages, read) {
   };
 }
 
-function addBookToLibrary(book) {
-  // take params, create a book then store it in the array
+function addBookToLibrary(title, author, pages, read) {
+  let book = new Book(title, author, pages, read);
   myLibrary.push(book);
 }
 
-let book1 = new Book("bla", "asd", 100, true);
-addBookToLibrary(book1);
+function showBooks(){
+  let div = document.querySelector("div");
+  myLibrary.forEach(elem => {
+    let childDiv = document.createElement("div");
+    childDiv.innerText = elem.title;
+    div.appendChild(childDiv);
+  });
+}
+
+addBookToLibrary("The Hobbit", "J.R.R. Tolkien", 295, false);
+addBookToLibrary("Harry Potter", "Mos Craciun", 400, true);
+showBooks();
