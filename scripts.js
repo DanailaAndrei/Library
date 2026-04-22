@@ -25,7 +25,13 @@ function showBooks(){
   let div = document.querySelector("div");
   myLibrary.forEach(elem => {
     let childDiv = document.createElement("div");
-    childDiv.innerText = elem.title;
+    for (const [key, value] of Object.entries(elem)) {
+      if(["title", "author", "pages"].includes(key)){
+          childDiv.innerText += value;
+          childDiv.innerText += ", ";
+      }
+    }
+    childDiv.innerText = childDiv.innerText.slice(0, -2);
     div.appendChild(childDiv);
   });
 }
@@ -33,3 +39,32 @@ function showBooks(){
 addBookToLibrary("The Hobbit", "J.R.R. Tolkien", 295, false);
 addBookToLibrary("Harry Potter", "Mos Craciun", 400, true);
 showBooks();
+
+let body = document.querySelector("body");
+let button = document.createElement("button");
+button.innerText = "Add New Book"
+body.appendChild(button);
+
+button.addEventListener("click", e => {
+  let form = document.createElement("form");
+  form.action = "";
+  form.method = "post";
+  ["title", "author", "pages"].forEach(elem => {
+    let label = document.createElement("label");
+    let input = document.createElement("input");
+    let br = document.createElement("br");
+    label.for = "text";
+    label.innerText = elem + ": ";
+    input.type = "text";
+    input.id = elem;
+    input.name = elem;
+    form.append(label, input, br);
+  });
+
+  let submit = document.createElement("input");
+  let br = document.createElement("br");
+  submit.type = "submit";
+  submit.value = "Submit";
+  form.append(br, submit);
+  body.appendChild(form);
+});
