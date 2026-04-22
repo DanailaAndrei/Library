@@ -22,7 +22,12 @@ function addBookToLibrary(title, author, pages, read) {
 }
 
 function showBooks(){
-  let div = document.querySelector("div");
+  let div = document.querySelector(".mainDiv");
+  
+  while (div.firstChild) {
+    div.removeChild(div.firstChild);
+  }
+
   myLibrary.forEach(elem => {
     let childDiv = document.createElement("div");
     for (const [key, value] of Object.entries(elem)) {
@@ -42,18 +47,17 @@ showBooks();
 
 let body = document.querySelector("body");
 let button = document.createElement("button");
-button.innerText = "Add New Book"
+button.innerText = "Add New Book";
 body.appendChild(button);
 
 button.addEventListener("click", e => {
   let form = document.createElement("form");
-  form.action = "";
   form.method = "post";
   ["title", "author", "pages"].forEach(elem => {
     let label = document.createElement("label");
     let input = document.createElement("input");
     let br = document.createElement("br");
-    label.for = "text";
+    label.htmlFor = elem;
     label.innerText = elem + ": ";
     input.type = "text";
     input.id = elem;
@@ -67,4 +71,14 @@ button.addEventListener("click", e => {
   submit.value = "Submit";
   form.append(br, submit);
   body.appendChild(form);
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const formData =  new FormData(form);
+    let title = formData.get("title");
+    let author = formData.get("author");
+    let pages = formData.get("pages");
+    addBookToLibrary(title, author, pages, false);
+    showBooks();
+  });
 });
