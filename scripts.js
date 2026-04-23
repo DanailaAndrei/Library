@@ -30,14 +30,21 @@ function showBooks(){
 
   myLibrary.forEach(elem => {
     let childDiv = document.createElement("div");
+    let button = document.createElement("button");
+    button.innerText = "Remove";
+    button.className = "remove";
+
     for (const [key, value] of Object.entries(elem)) {
       if(["title", "author", "pages"].includes(key)){
           childDiv.innerText += value;
           childDiv.innerText += ", ";
       }
     }
+
     childDiv.innerText = childDiv.innerText.slice(0, -2);
+    childDiv.appendChild(button);
     div.appendChild(childDiv);
+    
   });
 }
 
@@ -80,5 +87,6 @@ button.addEventListener("click", e => {
     let pages = formData.get("pages");
     addBookToLibrary(title, author, pages, false);
     showBooks();
+    form.remove();
   });
 });
