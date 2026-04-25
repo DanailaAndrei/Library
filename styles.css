@@ -1,3 +1,7 @@
-.remove {
+.read, .remove {
     margin-left: 10px;
+}
+
+.status {
+    display: inline;
 }

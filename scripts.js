@@ -17,6 +17,11 @@ function Book(title, author, pages, read) {
 }
 
 function addBookToLibrary(title, author, pages, read) {
+  if(read)
+    read = "READ";
+  else 
+    read = "NOT READ";
+
   let book = new Book(title, author, pages, read);
   myLibrary.push(book);
 }
@@ -31,8 +36,15 @@ function showBooks(){
   myLibrary.forEach(elem => {
     let childDiv = document.createElement("div");
     let button = document.createElement("button");
+    let read = document.createElement("button");
+    let status = document.createElement("p");
+    status.className = "status";
+    status.innerText = elem.read;
+    read.innerText = "Change Status";
+    read.className = "read";
     button.innerText = "Remove";
     button.className = "remove";
+    childDiv.id = elem.uuid;
 
     for (const [key, value] of Object.entries(elem)) {
       if(["title", "author", "pages"].includes(key)){
@@ -41,10 +53,23 @@ function showBooks(){
       }
     }
 
-    childDiv.innerText = childDiv.innerText.slice(0, -2);
+    childDiv.appendChild(status);
+    childDiv.appendChild(read);
     childDiv.appendChild(button);
     div.appendChild(childDiv);
-    
+
+    read.addEventListener("click", e => {
+      let p = e.target.parentElement.querySelector("p");
+
+      if(p.innerText == "READ")
+        p.innerText = "NOT READ";
+      else
+        p.innerText = "READ";
+    });
+
+    button.addEventListener("click", e => {
+      e.target.parentElement.remove();
+    });
   });
 }
 
