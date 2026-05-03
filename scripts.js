@@ -91,9 +91,13 @@ button.addEventListener("click", e => {
     let br = document.createElement("br");
     label.htmlFor = elem;
     label.innerText = elem + ": ";
-    input.type = "text";
+    if(elem == "pages")
+      input.type = "number";
+    else
+      input.type = "text";
     input.id = elem;
     input.name = elem;
+    input.required = true;
     form.append(label, input, br);
   });
 
